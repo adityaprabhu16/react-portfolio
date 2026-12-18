@@ -1,46 +1,66 @@
 import "./NavbarStyles.css";
 
-import React, {useState} from "react";
+import React, { useEffect, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import site from "../data/site";
 
-import { FaBars, FaTimes } from "react-icons/fa";
-
-import { Link } from "react-router-dom";
+const links = [
+  { to: "/", label: "home", end: true },
+  { to: "/project", label: "projects" },
+  { to: "/certifications", label: "certifications" },
+  { to: "/about", label: "about" },
+];
 
 const Navbar = () => {
-    const [click, setClick] = useState(false);
-    const handleClick = () => setClick(!click);
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const { pathname } = useLocation();
 
-    const [color, setColor] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-    //If we scroll further down, a navigation bar will essentially appear.
-    const changeColor = () => {
-        if(window.scrollY >= 1) {
-            setColor(true);
-        }
-        else {
-            setColor(false);
-        }
-    }
+  // Close the mobile menu after navigating.
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
 
-    window.addEventListener("scroll", changeColor);
+  return (
+    <header className={`panel nav${scrolled ? " scrolled" : ""}${open ? " open" : ""}`}>
+      <Link to="/" className="nav-brand" aria-label={`${site.name}, home`}>
+        <span className="nav-mark mono">{site.initials}</span>
+        <span className="nav-name">{site.name}</span>
+      </Link>
 
-    return (
-        <div className={color ? "header header-bg" : "header"}>
-            <Link to={"/"}><h1>Aditya Prabhu</h1></Link>
-            <ul className={click ? "nav-menu active" : "nav-menu"}>
-                <li><Link to="/">Home</Link></li>
-                <li><Link to="/project">Projects</Link></li>
-                <li><Link to="/certifications">Certifications</Link></li>
-                <li><Link to="/about">About</Link></li>
-                <li><Link to="/contact">Contact</Link></li>
-            </ul>
-            <div className="hamburger" onClick={handleClick}>
-                {
-                    click ? (<FaTimes size={20} style={{color: "#fff"}}/>) : (<FaBars size={20} style={{color: "#fff"}}/>)
-                }
-            </div>
-        </div>
-    )
-}
+      <button
+        type="button"
+        className="nav-toggle"
+        aria-expanded={open}
+        aria-controls="nav-menu"
+        onClick={() => setOpen((o) => !o)}
+      >
+        <span className="mono">{open ? "close" : "menu"}</span>
+        <span className="nav-burger" aria-hidden="true">
+          <i />
+          <i />
+        </span>
+      </button>
 
-export default Navbar
+      <nav id="nav-menu" className="nav-menu" aria-label="Main">
+        {links.map((l) => (
+          <NavLink key={l.to} to={l.to} end={l.end} className="nav-link">
+            {l.label}
+          </NavLink>
+        ))}
+        <NavLink to="/contact" className="btn small nav-cta">
+          contact
+        </NavLink>
+      </nav>
+    </header>
+  );
+};
+
+export default Navbar;

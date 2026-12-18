@@ -1,0 +1,76 @@
+.crows {
+  border-top: 1px solid var(--line);
+}
+
+.crow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.3s;
+}
+
+.crow:not(.static):hover {
+  background: var(--surface-2);
+}
+
+.crow-link {
+  display: grid;
+  grid-template-columns: 140px 1fr auto;
+  align-items: center;
+  gap: 24px;
+  flex: 1;
+  min-width: 0;
+  padding: 30px 12px;
+  transition: padding 0.3s var(--ease);
+}
+
+.crow:not(.static):hover .crow-link {
+  padding-left: 22px;
+}
+
+.crow-label {
+  color: var(--faint);
+}
+
+.crow-value {
+  overflow: hidden;
+  color: var(--text);
+  font-size: clamp(18px, 2.6vw, 26px);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.crow-arrow {
+  color: var(--muted);
+  font-size: 16px;
+  transition: color 0.2s, transform 0.3s var(--ease);
+}
+
+.crow:hover .crow-arrow {
+  color: var(--accent);
+  transform: translateX(4px);
+}
+
+.crow-copy {
+  margin-right: 12px;
+  min-width: 76px;
+  justify-content: center;
+}
+
+@media (max-width: 640px) {
+  .crow-link {
+    grid-template-columns: 1fr auto;
+    gap: 4px 12px;
+    padding: 22px 4px;
+  }
+  .crow-label {
+    grid-column: 1 / -1;
+  }
+  .crow:not(.static):hover .crow-link {
+    padding-left: 4px;
+  }
+  .crow-copy {
+    margin-right: 4px;
+  }
+}

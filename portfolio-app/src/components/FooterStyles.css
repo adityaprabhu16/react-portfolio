@@ -1,58 +1,40 @@
 .footer {
-    width: 100%;
-    padding: 6rem 0;
-    background-color: rgba(19,19,19,0.8);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 20px 16px;
+  color: var(--faint);
 }
 
-.footer-container {
-    max-width: 1140px;
-    margin: auto;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    grid-gap: 36px;
+.footer-social {
+  display: flex;
+  gap: 18px;
 }
 
-.left {
-    height: 100%;
-    max-width: 100%;
-    display: flex;
-    flex-direction: column;
-    padding: 1rem;
+.footer-social a {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  transition: color 0.2s, transform 0.2s;
 }
 
-.location {
-    display: flex;
-    margin-bottom: 0.8rem;
+.footer-social a:hover {
+  color: var(--accent);
+  transform: translateY(-2px);
 }
 
-.location p {
-    line-height: 30px;
+.footer-loc {
+  text-align: right;
 }
 
-.right {
-    height: 100%;
-    max-width: 100%;
-    display: flex;
-    flex-direction: column;
-    padding: 1rem;
-}
-
-.social {
-    margin-top: 1rem;
-}
-
-h4 {
-    font-size: 1.2rem;
-    padding-bottom: 0.7rem;
-}
-
-p {
-    font-size: 1.2rem;
-}
-
-@media screen and (max-width: 640px) {
-    /*Reduces from 2frames to 1frame so they will now stack on eachother.*/
-    .footer-container {
-        grid-template-columns: 1fr;
-    }
+@media (max-width: 560px) {
+  .footer {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+  .footer-loc {
+    text-align: center;
+  }
 }

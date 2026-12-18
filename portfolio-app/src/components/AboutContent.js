@@ -1,32 +1,56 @@
 import "./AboutContentStyles.css";
 
-import React from 'react';
+import React from "react";
 import { Link } from "react-router-dom";
-import React1 from "../assets/assets_updated/React1.png";
-import React2 from "../assets/assets_updated/React2.png";
+import Reveal from "./Reveal";
+import site from "../data/site";
+import projects from "../data/projects";
+import dashboard from "../assets/projects/canopy-dashboard.jpg";
+import streaming from "../assets/projects/irrigation-stream.jpg";
 
-const AboutContent = () => {
-    return (
-        <div className="about">
-            <div className="left">
-                <h1>Who am I?</h1>
-                <p>I'm a software engineer. I build software for low latency applications, automation, as well as simple plug and play systems to visualize and make decisions from data. Take a look at a couple dashboards I have created on the right in React.js!</p>
-                <Link to="/contact">
-                    <button className="btn">Contact</button>
-                </Link>
-            </div>
-            <div className="right">
-                <div className="img-container">
-                    <div className="img-stack top">
-                        <img src={React1} className="img" alt="true"/>
-                    </div>
-                    <div className="img-stack bottom">
-                        <img src={React2} className="img" alt="true"/> 
-                    </div>
-                </div>
-            </div>
+// Every tool listed on a project, once each, in first-seen order.
+const allTools = [...new Set(projects.flatMap((p) => p.tools))];
+
+const AboutContent = () => (
+  <>
+    <div className="about">
+      <Reveal className="about-text">
+        <div className="mono label">{"//"} who am I?</div>
+        <p className="about-lede">{site.about}</p>
+        <p className="about-body">{site.bio}</p>
+        <p className="about-body">
+          Take a look at a couple of the dashboards I have created in React.js.
+        </p>
+        <div className="row about-btns">
+          <Link to="/project" className="btn primary">
+            View projects <span className="arrow">→</span>
+          </Link>
+          <Link to="/contact" className="btn">
+            Contact
+          </Link>
         </div>
-    )
-}
+      </Reveal>
+      <Reveal className="about-shots" delay={120}>
+        <figure className="shot shot-top">
+          <img src={dashboard} alt="Canopy Systems greenhouse dashboard built in React" />
+        </figure>
+        <figure className="shot shot-bottom">
+          <img src={streaming} alt="Real-time humidity chart and irrigation control built in React" />
+        </figure>
+      </Reveal>
+    </div>
+
+    <Reveal className="section about-tools">
+      <div className="mono label">{"//"} tools used across my projects</div>
+      <div className="chips">
+        {allTools.map((t) => (
+          <span key={t} className="chip">
+            {t}
+          </span>
+        ))}
+      </div>
+    </Reveal>
+  </>
+);
 
 export default AboutContent;

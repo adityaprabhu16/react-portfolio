@@ -1,0 +1,135 @@
+.certs {
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.cert {
+  display: grid;
+  grid-template-columns: 168px 1fr auto;
+  gap: 32px;
+  align-items: center;
+  padding: 28px 12px;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.3s, padding 0.3s var(--ease);
+}
+
+.cert:hover {
+  background: var(--surface-2);
+  padding-left: 22px;
+}
+
+.cert-thumb {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface-2);
+}
+
+.cert-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+  filter: grayscale(1) brightness(0.8) contrast(1.05);
+  transition: filter 0.4s;
+}
+
+.cert:hover .cert-thumb img {
+  filter: none;
+}
+
+.cert-thumb-empty {
+  display: grid;
+  place-items: center;
+  color: var(--faint);
+}
+
+.cert-main {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.cert-meta {
+  display: flex;
+  gap: 18px;
+  color: var(--faint);
+}
+
+.cert-meta span:first-child {
+  color: var(--accent);
+}
+
+.cert-title {
+  font-size: 21px;
+  line-height: 1.3;
+}
+
+.cert-desc {
+  max-width: 720px;
+  margin-top: 4px;
+  font-size: 15px;
+}
+
+.cert-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 6px;
+  color: var(--faint);
+}
+
+.cert-topics span::before {
+  content: "#";
+  color: var(--line-2);
+}
+
+.cert-go {
+  color: var(--muted);
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.cert-go .arrow {
+  display: inline-block;
+  transition: transform 0.3s var(--ease);
+}
+
+.cert:hover .cert-go {
+  color: var(--accent);
+}
+
+.cert:hover .cert-go .arrow {
+  transform: translate(3px, -3px);
+}
+
+.certs.compact .cert {
+  grid-template-columns: 120px 1fr auto;
+  padding: 22px 12px;
+}
+
+.certs.compact .cert:hover {
+  padding-left: 22px;
+}
+
+@media (max-width: 760px) {
+  .cert,
+  .certs.compact .cert {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 24px 4px;
+  }
+  .cert:hover,
+  .certs.compact .cert:hover {
+    padding-left: 4px;
+  }
+  .cert-thumb {
+    max-width: 240px;
+  }
+  .certs.compact .cert-thumb {
+    display: none;
+  }
+}

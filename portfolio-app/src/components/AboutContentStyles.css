@@ -1,53 +1,73 @@
 .about {
-    width: 100%;
-    /*Top-Bottom, Left-Right*/
-    margin: 3rem 0;
-    /*This display: flex is super important here!*/
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    height: 100%;
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  gap: 72px;
+  align-items: center;
 }
 
-.about .left {
-    text-align: center;
-    margin: auto;
-    padding: 1rem;
-    max-width: 350px;
+.about-lede {
+  color: var(--text);
+  font-size: 24px;
+  font-weight: 300;
+  line-height: 1.45;
 }
 
-.about .left p {
-    margin: 1.2rem 0;
+.about-body {
+  margin-top: 20px;
+  font-size: 16px;
 }
 
-.about .right {
-    max-width: 700px;
+.about-btns {
+  margin-top: 36px;
 }
 
-.right .img-container {
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    position: relative;
-    align-items: center;
-    text-align: center;
+.about-shots {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  align-items: center;
 }
 
-.right .img {
-    max-width: 90%;
-    border: 1px solid #333;
+.shot {
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+  background: var(--surface-2);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+  transition: transform 0.5s var(--ease);
 }
 
-.right .top {
-    grid-column: 1 / span 8;
-    grid-row: 1;
-    padding-top: 20%;
-    z-index: 6;
+.shot-top {
+  grid-column: 1 / span 8;
+  grid-row: 1;
+  z-index: 2;
+  margin-top: 22%;
 }
 
+.shot-bottom {
+  grid-column: 5 / span 8;
+  grid-row: 1;
+  z-index: 1;
+  margin-bottom: 22%;
+}
 
-.right .bottom {
-    grid-column: 4 / span 8;
-    grid-row: 1;
-    z-index: 5;
+.about-shots:hover .shot-top {
+  transform: translate(-6px, 6px);
+}
+
+.about-shots:hover .shot-bottom {
+  transform: translate(6px, -6px);
+}
+
+.about-tools {
+  margin-top: 104px;
+}
+
+@media (max-width: 900px) {
+  .about {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .about-lede {
+    font-size: 21px;
+  }
 }

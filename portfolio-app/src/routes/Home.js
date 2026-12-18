@@ -1,22 +1,48 @@
-import React from 'react'
+import "./HomeStyles.css";
 
-import Navbar from "../components/Navbar";
-import HeroImg from "../components/HeroImg";
-import Footer from "../components/Footer";
-import Work from "../components/Work";
-import CertificationsData from "../components/CertificationsData";
+import React from "react";
+import { Link } from "react-router-dom";
+import Hero from "../components/Hero";
+import SectionHeading from "../components/SectionHeading";
+import ProjectGrid from "../components/ProjectGrid";
+import CertList from "../components/CertList";
+import Reveal from "../components/Reveal";
+import site from "../data/site";
 
+const Home = () => (
+  <>
+    <Hero />
+    <div className="inner">
+      <section className="section">
+        <SectionHeading index="01" title="Projects" linkTo="/project" linkLabel="all projects" />
+        <ProjectGrid limit={5} />
+      </section>
 
-const Home = () => {
-  return (
-    <div>
-      <Navbar />
-      <HeroImg />
-      <Work title="Projects"/>
-      <Work title="Certifications" data={CertificationsData}/>
-      <Footer />
+      <section className="section">
+        <SectionHeading index="02" title="Certifications" linkTo="/certifications" linkLabel="details" />
+        <CertList compact />
+      </section>
+
+      <section className="section">
+        <SectionHeading index="03" title="About" />
+        <Reveal className="home-about">
+          <p className="home-about-lede">{site.bio}</p>
+          <div className="row">
+            <Link to="/about" className="btn">
+              More about me <span className="arrow">→</span>
+            </Link>
+          </div>
+        </Reveal>
+      </section>
+
+      <Reveal as="section" className="section home-cta">
+        <h2 className="home-cta-title">Let's have a chat.</h2>
+        <Link to="/contact" className="btn primary">
+          Contact me <span className="arrow">→</span>
+        </Link>
+      </Reveal>
     </div>
-  )
-}
+  </>
+);
 
-export default Home
+export default Home;

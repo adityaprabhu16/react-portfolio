@@ -1,0 +1,43 @@
+.home-about {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 48px;
+  align-items: end;
+}
+
+.home-about-lede {
+  max-width: 760px;
+  color: var(--text);
+  font-size: clamp(22px, 2.6vw, 30px);
+  font-weight: 300;
+  line-height: 1.4;
+}
+
+.home-cta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 48px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(var(--accent-rgb), 0.1), transparent 60%),
+    var(--bg);
+}
+
+.home-cta-title {
+  font-size: clamp(28px, 4vw, 40px);
+}
+
+@media (max-width: 760px) {
+  .home-about {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .home-cta {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 32px 24px;
+  }
+}

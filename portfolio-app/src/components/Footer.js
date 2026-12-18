@@ -1,78 +1,30 @@
 import "./FooterStyles.css";
 
-import React from 'react'
-import { FaHome, FaPhone, FaMailBulk, FaYoutube, FaInstagram, FaLinkedin, FaGithub } from "react-icons/fa";
+import React from "react";
+import { FaGithub, FaInstagram, FaLinkedin, FaYoutube } from "react-icons/fa";
+import site from "../data/site";
+
+const icons = { LinkedIn: FaLinkedin, GitHub: FaGithub, YouTube: FaYoutube, Instagram: FaInstagram };
 
 const Footer = () => {
   return (
-    <div className="footer">
-        <div className="footer-container">
-            <div className="left">
-                <div className="location">
-                    <FaHome size={20} style={{color: "#fff", marginRight: "2rem"}}/>
-                    <div>
-                        <p>Twin Cities, Minneapolis</p>
-                        <p>Minnesota.</p>
-                    </div>
-                </div>
-                <div className="phone">
-                    <h4>
-                        <FaPhone size={20} style={{ color:"#fff", marginRight: "2rem" }}/>
-                        507-339-4520
-                    </h4>
-                </div>
-                <div className="email">
-                    <h4>
-                        <FaMailBulk size={20} style={{color:"#fff", marginRight:"2rem"}}/>
-                        aditya.prabhux16@gmail.com
-                    </h4>
-                </div>
-            </div>
-            <div className="right">
-                <h4>About Me.</h4>
-                <p>I am Aditya, and I build practical things. My highlighted projects either have active users, are part of a research publication, or are in development for a future launch.</p>
-                <div className="social">
-                  <a href="https://www.youtube.com/@CanopySystemsTech">
-                    <FaYoutube
-                        size={30}
-                        style={{
-                          color: "#fff",
-                          marginRight: "1rem"
-                        }}
-                      />
-                    </a>
-                  <a href="https://www.instagram.com/canopy_systems_/">
-                    <FaInstagram
-                        size={30}
-                        style={{
-                          color: "#fff",
-                          marginRight: "1rem"
-                        }}
-                      />
-                  </a>
-                  <a href="https://www.linkedin.com/in/adityaprabhu16/">
-                    <FaLinkedin
-                        size={30}
-                        style={{
-                          color: "#fff",
-                          marginRight: "1rem"
-                        }}
-                      />
-                  </a>
-                  <a href="https://github.com/adityaprabhu16">
-                    <FaGithub
-                        size={30}
-                        style={{
-                          color: "#fff",
-                          marginRight: "1rem"
-                        }}
-                      />
-                  </a>
-                </div>
-            </div>
-        </div>
-    </div>
-  )
-}
+    <footer className="footer">
+      <span className="mono">
+        © {new Date().getFullYear()} · built by Aditya
+      </span>
+      <div className="footer-social">
+        {site.social.map((s) => {
+          const Icon = icons[s.label];
+          return (
+            <a key={s.label} href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.label}>
+              {Icon ? <Icon size={17} /> : s.label}
+            </a>
+          );
+        })}
+      </div>
+      <span className="mono footer-loc">{site.locationShort}</span>
+    </footer>
+  );
+};
 
-export default Footer
+export default Footer;

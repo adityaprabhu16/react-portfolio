@@ -1,19 +1,13 @@
-import React from 'react'
-
-import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
-import HeroImg2 from "../components/HeroImg2";
+import React from "react";
+import PageHeader from "../components/PageHeader";
 import AboutContent from "../components/AboutContent";
+import site from "../data/site";
 
-const About = () => {
-  return (
-    <div>
-      <Navbar />
-      <HeroImg2 heading="ABOUT." text="I'm a Software & AI Engineer."/>
-      <AboutContent />
-      <Footer />
-    </div>
-  )
-}
+const About = () => (
+  <div className="inner">
+    <PageHeader label="about" title="About" sub={`I'm a ${site.role}.`} />
+    <AboutContent />
+  </div>
+);
 
-export default About
+export default About;

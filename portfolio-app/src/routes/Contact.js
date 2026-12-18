@@ -1,19 +1,12 @@
-import React from 'react'
+import React from "react";
+import PageHeader from "../components/PageHeader";
+import ContactRows from "../components/ContactRows";
 
-import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
-import HeroImg2 from "../components/HeroImg2";
-import Form from "../components/Form";
+const Contact = () => (
+  <div className="inner">
+    <PageHeader label="contact" title="Let's have a chat." sub="Reach out through any of the channels below." />
+    <ContactRows />
+  </div>
+);
 
-const Contact = () => {
-  return (
-    <div>
-      <Navbar />
-      <HeroImg2 heading="CONTACT." text="Let's have a chat."/>
-      <Form />
-      <Footer />
-    </div>
-  )
-}
-
-export default Contact
+export default Contact;
