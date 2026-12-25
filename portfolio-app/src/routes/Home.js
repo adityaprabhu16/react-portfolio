@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import Hero from "../components/Hero";
 import SectionHeading from "../components/SectionHeading";
 import ProjectGrid from "../components/ProjectGrid";
+import ExperienceList from "../components/ExperienceList";
 import CertList from "../components/CertList";
 import Reveal from "../components/Reveal";
 import site from "../data/site";
@@ -19,12 +20,17 @@ const Home = () => (
       </section>
 
       <section className="section">
-        <SectionHeading index="02" title="Certifications" linkTo="/certifications" linkLabel="details" />
+        <SectionHeading index="02" title="Experience" />
+        <ExperienceList />
+      </section>
+
+      <section className="section">
+        <SectionHeading index="03" title="Certifications" linkTo="/certifications" linkLabel="details" />
         <CertList compact limit={4} />
       </section>
 
       <section className="section">
-        <SectionHeading index="03" title="About" />
+        <SectionHeading index="04" title="About" />
         <Reveal className="home-about">
           <p className="home-about-lede">{site.bio}</p>
           <div className="row">
