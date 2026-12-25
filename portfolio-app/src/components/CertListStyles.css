@@ -129,6 +129,7 @@
   .cert-thumb {
     max-width: 240px;
   }
+  .cert-thumb-empty,
   .certs.compact .cert-thumb {
     display: none;
   }

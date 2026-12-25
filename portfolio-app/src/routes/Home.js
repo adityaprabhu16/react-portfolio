@@ -20,7 +20,7 @@ const Home = () => (
 
       <section className="section">
         <SectionHeading index="02" title="Certifications" linkTo="/certifications" linkLabel="details" />
-        <CertList compact />
+        <CertList compact limit={4} />
       </section>
 
       <section className="section">
