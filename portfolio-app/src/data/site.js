@@ -14,7 +14,6 @@ const site = {
   location: "Twin Cities, Minneapolis, Minnesota",
   locationShort: "Twin Cities, MN",
   email: "aditya.prabhux16@gmail.com",
-  phone: "507-339-4520",
   social: [
     { label: "LinkedIn", handle: "in/adityaprabhu16", url: "https://www.linkedin.com/in/adityaprabhu16/" },
     { label: "GitHub", handle: "adityaprabhu16", url: "https://github.com/adityaprabhu16" },

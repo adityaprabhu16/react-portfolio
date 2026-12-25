@@ -18,7 +18,6 @@ const ContactRows = () => {
 
   const rows = [
     { label: "email", value: site.email, href: `mailto:${site.email}`, copy: true },
-    { label: "phone", value: site.phone, href: `tel:${site.phone.replace(/[^\d+]/g, "")}` },
     ...site.social.map((s) => ({ label: s.label.toLowerCase(), value: s.handle, href: s.url, external: true })),
     { label: "location", value: site.location },
   ];
