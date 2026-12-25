@@ -1,0 +1,64 @@
+.xp {
+  border-top: 1px solid var(--line);
+}
+
+.xp-row {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 32px;
+  padding: 32px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.xp-dates {
+  color: var(--faint);
+}
+
+.xp-title,
+.xp-award {
+  color: var(--text);
+  font-size: 21px;
+  line-height: 1.3;
+}
+
+.xp-points {
+  max-width: 720px;
+  margin-top: 14px;
+  padding-left: 18px;
+}
+
+.xp-points li + li {
+  margin-top: 6px;
+}
+
+.xp-points li::marker {
+  color: var(--accent);
+}
+
+.xp-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 16px;
+}
+
+.xp-awards {
+  display: grid;
+  gap: 18px;
+  padding: 0;
+  list-style: none;
+}
+
+.xp-awards li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+@media (max-width: 760px) {
+  .xp-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 24px 4px;
+  }
+}
