@@ -6,11 +6,12 @@ import ProjectCard from "./ProjectCard";
 import Reveal from "./Reveal";
 import projects from "../data/projects";
 
-// preview: for the home page. Skips featured projects (they have their own cards) and ends with a "see all" tile.
+// Every project that isn't featured; those have their own cards in FeaturedProjects.
+// preview: for the home page. Ends with a "see all" tile.
 const ProjectGrid = ({ preview }) => {
-  const shown = preview ? projects.filter((p) => !p.featured) : projects;
+  const shown = projects.filter((p) => !p.featured);
   return (
-    <div className="pgrid">
+    <div className={`pgrid${preview ? "" : " pgrid-wide"}`}>
       {shown.map((p, i) => (
         <Reveal key={p.slug} delay={(i % 3) * 90}>
           <ProjectCard project={p} index={projects.indexOf(p)} />

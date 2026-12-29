@@ -9,7 +9,7 @@
     - line: one sentence shown on the card
     - description: full text for the detail page; separate paragraphs with a blank line (\n\n)
     - imagePosition: which part of the image the card crops to, e.g. "center top" (default "center")
-    - featured: true shows a large card at the top of the home page instead of a small one in the grid
+    - featured: true puts it under Featured Projects with a large card, instead of under Other Projects
     - awards: shown with a star on the featured card and the detail page
     - press: news coverage, e.g. [{ outlet: "CBS Minnesota", url: "https://..." }]
     - highlights: short bullet points, e.g. ["2nd place out of 40 teams"]

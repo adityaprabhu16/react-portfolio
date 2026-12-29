@@ -1,7 +1,6 @@
 .featured {
   display: grid;
   gap: 20px;
-  margin-bottom: 20px;
 }
 
 .fcard {

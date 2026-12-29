@@ -4,6 +4,10 @@
   gap: 20px;
 }
 
+.pgrid-wide {
+  grid-template-columns: repeat(2, 1fr);
+}
+
 .pgrid > .reveal {
   display: flex;
 }
@@ -144,7 +148,8 @@
 }
 
 @media (max-width: 640px) {
-  .pgrid {
+  .pgrid,
+  .pgrid-wide {
     grid-template-columns: 1fr;
   }
   .pgrid-all {
