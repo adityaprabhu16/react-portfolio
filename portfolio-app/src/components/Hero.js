@@ -2,7 +2,6 @@ import "./HeroStyles.css";
 
 import React from "react";
 import { Link } from "react-router-dom";
-import SensorField from "./SensorField";
 import site from "../data/site";
 
 const Hero = () => {
@@ -12,8 +11,7 @@ const Hero = () => {
       <div className="hero-text">
         <div className="mono accent hero-kicker">{"//"} {site.heroKicker}</div>
         <h1 className="hero-name">
-          {first}
-          <br />
+          {first} <br className="hero-break" />
           {rest.join(" ")}
         </h1>
         <p className="hero-role">{site.role}</p>
@@ -26,9 +24,6 @@ const Hero = () => {
             Contact
           </Link>
         </div>
-      </div>
-      <div className="hero-visual">
-        <SensorField />
       </div>
     </section>
   );
