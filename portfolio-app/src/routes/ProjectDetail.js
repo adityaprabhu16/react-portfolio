@@ -4,6 +4,7 @@ import React from "react";
 import { Link, useParams } from "react-router-dom";
 import projects from "../data/projects";
 import { pad } from "../components/ProjectCard";
+import { AwardList, PressLinks } from "../components/Recognition";
 import Reveal from "../components/Reveal";
 import NotFound from "./NotFound";
 
@@ -49,6 +50,12 @@ const ProjectDetail = () => {
               <p key={i}>{t}</p>
             ))}
           </div>
+          {p.awards && p.awards.length > 0 && (
+            <>
+              <div className="mono label pd-sublabel">{"//"} awards</div>
+              <AwardList awards={p.awards} />
+            </>
+          )}
           {p.highlights && p.highlights.length > 0 && (
             <>
               <div className="mono label pd-sublabel">{"//"} highlights</div>
@@ -97,6 +104,13 @@ const ProjectDetail = () => {
                   </a>
                 ))}
               </div>
+            </>
+          )}
+
+          {p.press && p.press.length > 0 && (
+            <>
+              <div className="mono label pd-sublabel">{"//"} in the press</div>
+              <PressLinks press={p.press} />
             </>
           )}
         </Reveal>

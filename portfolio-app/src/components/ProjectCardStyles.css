@@ -8,6 +8,10 @@
   display: flex;
 }
 
+.pgrid-all {
+  grid-column: span 2;
+}
+
 .pcard {
   display: flex;
   flex-direction: column;
@@ -142,6 +146,9 @@
 @media (max-width: 640px) {
   .pgrid {
     grid-template-columns: 1fr;
+  }
+  .pgrid-all {
+    grid-column: auto;
   }
   .pcard-all {
     min-height: 180px;

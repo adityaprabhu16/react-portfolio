@@ -1,0 +1,39 @@
+.awards {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.awards li {
+  position: relative;
+  padding-left: 24px;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.awards li::before {
+  content: "★";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+.press {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.press-link {
+  padding: 6px 12px;
+  border: 1px solid rgba(var(--accent-rgb), 0.35);
+  border-radius: 6px;
+  color: var(--accent);
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.press-link:hover {
+  border-color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.1);
+}
