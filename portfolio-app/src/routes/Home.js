@@ -4,6 +4,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import Hero from "../components/Hero";
 import SectionHeading from "../components/SectionHeading";
+import FeaturedProjects from "../components/FeaturedProjects";
 import ProjectGrid from "../components/ProjectGrid";
 import ExperienceList from "../components/ExperienceList";
 import CertList from "../components/CertList";
@@ -16,7 +17,8 @@ const Home = () => (
     <div className="inner">
       <section className="section">
         <SectionHeading index="01" title="Projects" linkTo="/project" linkLabel="all projects" />
-        <ProjectGrid limit={5} />
+        <FeaturedProjects />
+        <ProjectGrid preview />
       </section>
 
       <section className="section">

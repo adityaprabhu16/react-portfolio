@@ -6,18 +6,18 @@ import ProjectCard from "./ProjectCard";
 import Reveal from "./Reveal";
 import projects from "../data/projects";
 
-// limit: show only the first N projects, followed by a "see all" tile.
-const ProjectGrid = ({ limit }) => {
-  const shown = limit ? projects.slice(0, limit) : projects;
+// preview: for the home page. Skips featured projects (they have their own cards) and ends with a "see all" tile.
+const ProjectGrid = ({ preview }) => {
+  const shown = preview ? projects.filter((p) => !p.featured) : projects;
   return (
     <div className="pgrid">
       {shown.map((p, i) => (
         <Reveal key={p.slug} delay={(i % 3) * 90}>
-          <ProjectCard project={p} index={i} />
+          <ProjectCard project={p} index={projects.indexOf(p)} />
         </Reveal>
       ))}
-      {limit && (
-        <Reveal delay={(shown.length % 3) * 90}>
+      {preview && (
+        <Reveal className="pgrid-all" delay={(shown.length % 3) * 90}>
           <Link to="/project" className="pcard pcard-all">
             <span className="mono accent">{"//"} all work</span>
             <span className="pcard-all-plus" aria-hidden="true">+</span>

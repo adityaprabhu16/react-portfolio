@@ -17,16 +17,20 @@ export const experience = [
     ],
   },
   {
-    title: "Co-founder and CTO",
+    title: "Co-founder and CEO",
     org: "Alure Inc.",
     dates: "2023 – Present",
     points: [
-      "We're developing non-chemical pest control together with growers, starting with Japanese beetles.",
+      "We're developing hands-free pest control together with growers, starting with a Japanese beetle trap.",
       "We won a Launch Minnesota grant and have raised $65K in non-dilutive funding.",
     ],
     links: [
       { label: "alurellc.com", url: "https://alurellc.com" },
       { label: "CBS Minnesota", url: "https://www.cbsnews.com/minnesota/news/university-of-minnesota-japanese-beetle-invention/" },
+      {
+        label: "Star Tribune",
+        url: "https://www.startribune.com/university-of-minnesota-students-say-theyve-found-an-eco-friendly-way-to-trap-and-kill-japanese-beetles/600368398",
+      },
       { label: "KSTP", url: "https://kstp.com/kstp-news/top-news/local-entrepreneurs-tout-hands-free-eco-friendly-japanese-beetle-prevention-product/" },
     ],
   },

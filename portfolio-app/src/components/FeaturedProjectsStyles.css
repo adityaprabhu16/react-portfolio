@@ -1,0 +1,72 @@
+.featured {
+  display: grid;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.fcard {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(var(--accent-rgb), 0.08), transparent 55%),
+    var(--bg);
+}
+
+/* alternate the image side */
+.fcard:nth-child(even) .fcard-img {
+  order: 2;
+}
+
+.fcard-img {
+  position: relative;
+  min-height: 420px;
+  background: var(--surface-2);
+}
+
+.fcard-img img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fcard-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 36px;
+}
+
+.fcard-title {
+  font-size: clamp(28px, 3.4vw, 38px);
+}
+
+.fcard-label {
+  margin-bottom: 10px;
+  color: var(--faint);
+}
+
+.fcard-open {
+  margin-top: auto;
+}
+
+@media (max-width: 900px) {
+  .fcard {
+    grid-template-columns: 1fr;
+  }
+  .fcard:nth-child(even) .fcard-img {
+    order: 0;
+  }
+  .fcard-img {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+  .fcard-body {
+    padding: 24px;
+  }
+}
