@@ -16,23 +16,27 @@ const Home = () => (
     <Hero />
     <div className="inner">
       <section className="section">
-        <SectionHeading index="01" title="Projects" linkTo="/project" linkLabel="all projects" />
+        <SectionHeading index="01" title="Featured Projects" linkTo="/project" linkLabel="all projects" />
         <FeaturedProjects />
+      </section>
+
+      <section className="section divided">
+        <SectionHeading index="02" title="Other Projects" />
         <ProjectGrid preview />
       </section>
 
       <section className="section">
-        <SectionHeading index="02" title="Experience" />
+        <SectionHeading index="03" title="Experience" />
         <ExperienceList />
       </section>
 
       <section className="section">
-        <SectionHeading index="03" title="Certifications" linkTo="/certifications" linkLabel="details" />
+        <SectionHeading index="04" title="Certifications" linkTo="/certifications" linkLabel="details" />
         <CertList compact limit={4} />
       </section>
 
       <section className="section">
-        <SectionHeading index="04" title="About" />
+        <SectionHeading index="05" title="About" />
         <Reveal className="home-about">
           <p className="home-about-lede">{site.bio}</p>
           <div className="row">
